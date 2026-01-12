@@ -26,7 +26,7 @@ Requires the GitHub CLI (`gh`) installed and authenticated:
 
 ```bash
 # Check prerequisites
-bash scripts/setup.sh
+bash .agents/skills/handling-pr-feedback/scripts/setup.sh
 ```
 
 Or manually:
@@ -37,8 +37,8 @@ gh pr view --json number
 
 ## What's Included
 
-- **SKILL.md** — Main skill instructions (workflow, validation rules, commit patterns)
-- **scripts/setup.sh** — Prerequisite checker for gh CLI
+- **.agents/skills/handling-pr-feedback/SKILL.md** — Main skill instructions
+- **.agents/skills/handling-pr-feedback/scripts/setup.sh** — Prerequisite checker for gh CLI
 
 ## Usage
 

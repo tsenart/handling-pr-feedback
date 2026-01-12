@@ -27,7 +27,7 @@ gh auth status
 gh pr view --json number
 ```
 
-If either fails, run the setup script: `bash ~/.config/agents/skills/handling-pr-feedback/scripts/setup.sh`
+If either fails, run the setup script: `bash scripts/setup.sh`
 
 ## Workflow
 
@@ -372,7 +372,7 @@ query($owner: String!, $repo: String!, $pr: Int!) {
 ## Troubleshooting
 
 ### "gh: command not found"
-Run the setup script: `bash ~/.config/agents/skills/handling-pr-feedback/scripts/setup.sh`
+Run the setup script: `bash scripts/setup.sh`
 
 ### "no pull requests found for branch"
 Either:
