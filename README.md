@@ -1,6 +1,6 @@
 # handling-pr-feedback
 
-Systematically address GitHub PR code review comments. Validates each comment by reading code, presents findings with proposed fixes, waits for confirmation, then fixes one commit per comment with replies to the exact threads.
+Systematically address GitHub PR code review comments and CI check failures. Validates each item by reading code and logs, presents findings with proposed fixes, waits for confirmation, then fixes one commit per item with replies to exact threads.
 
 ## Installation
 
@@ -45,27 +45,31 @@ gh pr view --json number
 The skill activates automatically when you ask to:
 - Address PR feedback
 - Fix review comments
+- Handle failing CI checks
 - Respond to code review
-- Handle CodeRabbit/bot suggestions
+- Handle bot suggestions
 
 ## Golden Rules
 
 The skill enforces these behaviors:
 
-1. **NEVER trust comments blindly** — Read the code. Verify the issue exists. Run experiments if unsure.
+1. **NEVER trust feedback blindly** — Read the code/logs. Verify the issue exists. Run experiments if unsure.
 2. **NEVER fix without confirmation** — Present findings first. Wait for approval.
-3. **ONE commit per comment** — Fix → commit → push → reply to thread. Then next comment.
+3. **ONE commit per item** — Fix → commit → push → reply to thread. Then next item.
 4. **ALWAYS reply to the exact thread** — Not the general PR conversation. Include the commit hash.
+5. **ALWAYS check CI status** — Failed checks are as important as review comments. Handle them first.
 
 ## Workflow
 
 1. **Detect PR context** — Extract owner/repo/PR from current branch (works with forks)
-2. **Fetch all comments** — REST API + GraphQL to get everything (human + bot, resolved + unresolved)
-3. **Parse bot reviews** — Extract individual items from CodeRabbit's structured markdown
-4. **Categorize by priority** — BUG → Actionable → Human → Nitpick → Optional
-5. **Validate every comment** — Read code, verify issue exists, run experiments if needed
-6. **Present findings** — Show research, verdict, proposed fix for each. Wait for confirmation.
-7. **Fix one at a time** — One commit per comment, push, reply to exact thread with commit hash
+2. **Check CI status** — Identify failed checks (lint, build, test)
+3. **Fetch CI logs** — Get failure details from GitHub Actions
+4. **Fetch all comments** — REST API + GraphQL to get everything (human + bot, resolved + unresolved)
+5. **Parse bot reviews** — Extract individual items from structured markdown
+6. **Categorize by priority** — CI Failure → BUG → Actionable → Human → Nitpick → Optional
+7. **Validate every item** — Read code/logs, verify issue exists, run experiments if needed
+8. **Present findings** — Show research, verdict, proposed fix for each. Wait for confirmation.
+9. **Fix one at a time** — One commit per item, push, reply to exact thread with commit hash
 
 ## Example Session
 
@@ -74,7 +78,7 @@ User: Address the PR feedback
 
 Agent: I analyzed 3 open comments on PR #42. Here are my findings:
 
-**1. BUG: handler.go:128** (from @coderabbitai)
+**1. BUG: handler.go:128** (from bot)
 > "Error not handled"
 
 📖 My research: I checked line 128. The error IS handled — it's returned on line 130.
@@ -86,7 +90,7 @@ Agent: I analyzed 3 open comments on PR #42. Here are my findings:
 ✅ Verdict: Valid issue
 💡 Proposed fix: Create custom client with 30s timeout.
 
-**3. Nitpick: "Use constants for status codes"** (from @coderabbitai)
+**3. Nitpick: "Use constants for status codes"** (from bot)
 
 📖 My research: Only used once. Adding constant would be over-engineering.
 ❌ Verdict: Not an issue
